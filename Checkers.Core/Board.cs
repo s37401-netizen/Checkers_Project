@@ -1,30 +1,32 @@
 namespace Checkers.Core;
 
-public static class Board
+public class Board
 {
-    public static void BoardRender()
+    private Piece?[,] cells = new Piece?[9, 9];
+
+    public Piece? GetPiece(int row, int column)
     {
-        char[] letters = new char[]{'A','B','C','D','E','F','G','H'};
-        char[] numbers = new char[] {'1','2','3','4','5','6','7','8'};
-        
-        for (int y = 0; y < 9; y++)
+        return cells[row, column];
+    }
+
+    public void InitializeBoard(Player playerOne, Player playerTwo)
+    {
+        for (int row = 0; row < cells.GetLength(0); row++)
         {
-            for (int x = 0; x < 9; x++)
+            for (int column = 0; column < cells.GetLength(1); column++)
             {
-                if (y == 0 && x > 0)
+                if ((row + column) % 2 != 0)
                 {
-                    Console.Write(letters[x - 1] + " ");
-                }else if (y > 0 && x == 0)
-                {
-                    Console.Write(numbers[y - 1] + " ");
+                    if (row < 3)
+                    {
+                        cells[row, column] = new Pawn(playerTwo);
+                    } else if (row > 4)
+                    {
+                        cells[row, column] = new Pawn(playerOne);
+                    }
+                    
                 }
-                else
-                {
-                    Console.Write("* ");
-                }
-                
             }
-            Console.WriteLine("");
         }
     }
 }
