@@ -32,7 +32,23 @@ while (true)
     int x = board.GetColumn(oldCoordinates);
     int y1 = board.GetRow(newCoordinates);
     int x1 = board.GetColumn(newCoordinates);
-    board.MovePiece(y,x,y1,x1);
+    Console.WriteLine(board.CanCapture(y, x, y1, x1));
+    
+    Piece? piece = board.GetPiece(y, x);
+    
+    if (piece != null && board.CanCapture(y, x, y1, x1))
+    {
+        board.CapturePiece(y, x, y1,x1);
+    }
+    else if (piece != null && !board.HasCapture(piece.Owner))
+    {
+        board.MovePiece(y, x, y1, x1);
+    }
+    else
+    {
+        Console.WriteLine("Need to capture a piece");
+    }
+
     Console.WriteLine($"From: {x}, {y}");
     Console.WriteLine($"To: {x1}, {y1}");
 }
