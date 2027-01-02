@@ -8,17 +8,31 @@ Board board = new Board();
 
 board.InitializeBoard(playerOne, playerTwo);
 
-BoardRenderer.Render(board);
-
-string b3 = "C3";
-string c4 = "B4";
-
-int y = board.GetRow(b3);
-int x = board.GetColumn(b3);
-
-int y1 = board.GetRow(c4);
-int x1 = board.GetColumn(c4);
-Console.WriteLine($"From: {x}, {y}");
-Console.WriteLine($"To: {x1}, {y1}");
-board.MovePiece(x,y,x1,y1);
-BoardRenderer.Render(board);
+while (true)
+{
+    BoardRenderer.Render(board);
+    string? oldCoordinates;
+    do
+    {
+        oldCoordinates = Console.ReadLine();
+    } while (oldCoordinates == null
+             || oldCoordinates.Length != 2
+             || !"ABCDEFGH".Contains(oldCoordinates[0])
+             || !"12345678".Contains(oldCoordinates[1]));
+    
+    string? newCoordinates;
+    do
+    {
+        newCoordinates = Console.ReadLine();
+    } while (newCoordinates == null 
+             || newCoordinates.Length != 2
+             || !"ABCDEFGH".Contains(newCoordinates[0])
+             || !"12345678".Contains(newCoordinates[1]));
+    int y = board.GetRow(oldCoordinates);
+    int x = board.GetColumn(oldCoordinates);
+    int y1 = board.GetRow(newCoordinates);
+    int x1 = board.GetColumn(newCoordinates);
+    board.MovePiece(y,x,y1,x1);
+    Console.WriteLine($"From: {x}, {y}");
+    Console.WriteLine($"To: {x1}, {y1}");
+}

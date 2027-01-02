@@ -45,18 +45,26 @@ public class Board
 
     public void MovePiece(int fromRow, int fromColumn, int toRow, int toColumn)
     {
-        if ((cells[fromRow, fromColumn] != null) && (cells[toRow, toColumn] == null )
-                                                 && (Math.Abs(toColumn - fromColumn) == 1 && Math.Abs(toRow - fromRow) == 1))
-        {
-            if ((cells[fromRow, fromColumn].Owner.Color == PieceColor.White) && ( toRow - fromRow == -1)
-                || ((cells[fromRow, fromColumn].Owner.Color == PieceColor.Black) && ( toRow - fromRow == 1)))
+        if ((fromRow >= 0 && fromRow < cells.GetLength(0) 
+                          && fromColumn >= 0 && fromColumn < cells.GetLength(1)
+                          && toRow >= 0 && toRow < cells.GetLength(0) && toColumn >= 0
+                          && toColumn < cells.GetLength(1))){
+
+            if ((cells[fromRow, fromColumn] != null) && (cells[toRow, toColumn] == null )
+                                                     && (Math.Abs(toColumn - fromColumn) == 1 && Math.Abs(toRow - fromRow) == 1))
             {
-                if ((fromRow >= 0 && fromRow < cells.GetLength(0) && fromColumn >= 0 && fromColumn < cells.GetLength(1) && toRow >= 0 && toRow < cells.GetLength(0) && toColumn >= 0 && toColumn < cells.GetLength(1))){
-                        cells[toRow, toColumn] = cells[fromRow, fromColumn];
-                        cells[fromRow, fromColumn] = null;
+                if ((cells[fromRow, fromColumn].Owner.Color == PieceColor.White)
+                    && ( toRow - fromRow == -1)
+                    || ((cells[fromRow, fromColumn].Owner.Color == PieceColor.Black)
+                        && ( toRow - fromRow == 1)))
+                {
+                    cells[toRow, toColumn] = cells[fromRow, fromColumn];
+                    cells[fromRow, fromColumn] = null;
                 }
             }
         }
+        
+
     }
 }
 
